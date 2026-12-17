@@ -1,0 +1,10 @@
+{
+  "name": "openclaw-job-radar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OpenClaw skill: a daily Telegram digest of new tech jobs in Vietnam from techjobs.vn",
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "engines": { "node": ">=24" },
+  "license": "MIT"
+}

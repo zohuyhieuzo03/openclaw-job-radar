@@ -1,0 +1,63 @@
+# 📡 Job Radar for OpenClaw
+
+An OpenClaw skill that watches the Vietnamese tech job market for you. Every morning it checks [techjobs.vn](https://techjobs.vn) for jobs that match your search, drops the ones you've already seen or muted, ranks the rest and sends you a short digest on Telegram. Reply with a number to read a job, or tell it to mute a company or widen the search, and it remembers.
+
+Built for the [DEV OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).
+
+## How it works
+
+```
+OpenClaw automation (08:00 daily)
+  └─ agent turn with the job-radar skill
+       ├─ node radar.mjs scan     → techjobs.vn REST API, dedupe against seen.json, drop mutes, rank
+       ├─ agent writes the digest → delivered to your Telegram chat
+       └─ node radar.mjs commit   → only now are the jobs marked seen
+You reply "2" / "mute Zalo" / "thêm Hà Nội"
+  └─ agent runs show / mute / profile set, and answers in the same chat
+```
+
+The split is on purpose: the script does what must be exact (API calls, which jobs you've already been sent, your mutes), and the model does what needs judgement (is this a good fit, how to say it in two lines). Jobs are marked seen only after the digest goes out, so a failed run resends instead of losing jobs. State is three small JSON files in `~/.openclaw/job-radar/`, written atomically.
+
+## Setup
+
+Needs Node.js 24+ and OpenClaw.
+
+1. Install OpenClaw and finish onboarding (any model works):
+   ```bash
+   npx openclaw@latest
+   ```
+2. Install the skill:
+   ```bash
+   git clone https://github.com/zohuyhieuzo03/openclaw-job-radar
+   mkdir -p ~/.openclaw/skills && cp -R openclaw-job-radar/skills/job-radar ~/.openclaw/skills/
+   ```
+3. Connect Telegram: create a bot with @BotFather, then
+   ```bash
+   openclaw channels add --channel telegram --token <bot-token>
+   ```
+   Message your bot once and approve the pairing: `openclaw pairing list telegram`, then `openclaw pairing approve telegram <CODE>`.
+4. Tell the bot what you're looking for, e.g. "Mình tìm việc backend Golang, senior, ở HCM hoặc remote". It saves your profile.
+5. Schedule the morning digest (your Telegram chat id is in `openclaw logs --follow`, or ask the bot `/whoami`):
+   ```bash
+   openclaw automations create "0 8 * * *" \
+     "Run the job-radar daily digest." \
+     --name "Job Radar" --tz "Asia/Ho_Chi_Minh" \
+     --session isolated --announce --channel telegram --to "<your-chat-id>"
+   ```
+   Try it now with `openclaw automations run <job-id> --wait`.
+
+## Script commands
+
+`node skills/job-radar/scripts/radar.mjs <command>`: `profile`, `profile set '<json>'`, `scan`, `commit`, `show <n>`, `digest`, `mute|unmute company|word <value>`. Set `JOB_RADAR_HOME` to keep state somewhere else, and `TECHJOBS_API_KEY` (optional) for signed-in limits.
+
+## Tests
+
+```bash
+npm test
+```
+
+## Disclosure
+
+I built and run techjobs.vn, the job index this skill reads from; its public API needs no key. The skill, script and tests in this repo were written for this challenge, with help from an AI coding assistant.
+
+MIT licensed.
