@@ -40,7 +40,7 @@ Needs Node.js 24+ and OpenClaw.
 5. Schedule the morning digest (your Telegram chat id is in `openclaw logs --follow`, or ask the bot `/whoami`):
    ```bash
    openclaw automations create "0 8 * * *" \
-     "$job-radar Run the daily digest. Write it in Vietnamese." \
+     '$job-radar Run the daily digest. Write it in Vietnamese.' \
      --name "Job Radar" --tz "Asia/Ho_Chi_Minh" \
      --session isolated --announce --channel telegram --to "<your-chat-id>"
    ```
