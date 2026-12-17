@@ -4,6 +4,10 @@ An OpenClaw skill that watches the Vietnamese tech job market for you. Every mor
 
 Built for the [DEV OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).
 
+![Job Radar demo: daily digest on Telegram, details for job 2, mute a company, widen the search, next run shows only what's new](docs/job-radar-demo.gif)
+
+Full video (38 s): [docs/job-radar-demo.mp4](docs/job-radar-demo.mp4)
+
 ## How it works
 
 ```
