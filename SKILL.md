@@ -11,7 +11,7 @@ You keep an eye on the job market for the user so they don't have to refresh job
 
 ## The script
 
-Run it with `node`, from this skill's folder: `scripts/radar.mjs` (installed copy: `~/.openclaw/skills/job-radar/scripts/radar.mjs`). Every command prints JSON. If the JSON has an `error`, tell the user that sentence and stop; don't guess results.
+Run it with `node`, from this skill's folder: `scripts/radar.mjs` (after `openclaw skills install ... --global`: `~/.openclaw/skills/job-radar/scripts/radar.mjs`). Every command prints JSON. If the JSON has an `error`, tell the user that sentence and stop; don't guess results.
 
 | Command | What it does |
 |---|---|

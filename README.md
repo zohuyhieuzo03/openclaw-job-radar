@@ -28,8 +28,8 @@ Needs Node.js 24+ and OpenClaw.
    ```
 2. Install the skill:
    ```bash
-   git clone https://github.com/zohuyhieuzo03/openclaw-job-radar
-   mkdir -p ~/.openclaw/skills && cp -R openclaw-job-radar/skills/job-radar ~/.openclaw/skills/
+   openclaw skills install git:https://github.com/zohuyhieuzo03/openclaw-job-radar --as job-radar --global
+   openclaw skills info job-radar   # should say ✓ Ready
    ```
 3. Connect Telegram: create a bot with @BotFather, then
    ```bash
@@ -48,7 +48,7 @@ Needs Node.js 24+ and OpenClaw.
 
 ## Script commands
 
-`node skills/job-radar/scripts/radar.mjs <command>`: `profile`, `profile set '<json>'`, `scan`, `commit`, `show <n>`, `digest`, `mute|unmute company|word <value>`. Set `JOB_RADAR_HOME` to keep state somewhere else, and `TECHJOBS_API_KEY` (optional) for signed-in limits.
+`node scripts/radar.mjs <command>`: `profile`, `profile set '<json>'`, `scan`, `commit`, `show <n>`, `digest`, `mute|unmute company|word <value>`. Set `JOB_RADAR_HOME` to keep state somewhere else, and `TECHJOBS_API_KEY` (optional) for signed-in limits.
 
 ## Tests
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateProfile, mergeJobs, isMuted, scoreJob, pickNew, pruneSeen } from "../skills/job-radar/scripts/radar.mjs";
+import { validateProfile, mergeJobs, isMuted, scoreJob, pickNew, pruneSeen } from "../scripts/radar.mjs";
 
 const profile = validateProfile({
   queries: ["golang"], skills: ["Golang", "Kubernetes"], cities: ["hcm"], seniority: ["senior"],
