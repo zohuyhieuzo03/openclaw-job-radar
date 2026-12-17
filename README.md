@@ -36,15 +36,17 @@ Needs Node.js 24+ and OpenClaw.
    openclaw channels add --channel telegram --token <bot-token>
    ```
    Message your bot once and approve the pairing: `openclaw pairing list telegram`, then `openclaw pairing approve telegram <CODE>`.
-4. Tell the bot what you're looking for, e.g. "Mình tìm việc backend Golang, senior, ở HCM hoặc remote". It saves your profile.
+4. Tell the bot what you're looking for, starting with `$job-radar` so it uses the skill rather than its own notes, e.g. `$job-radar Mình tìm việc backend Golang, senior hoặc mid, ở HCM hoặc remote trong VN. Skill chính: Golang, PostgreSQL, Kubernetes.` It saves your profile.
 5. Schedule the morning digest (your Telegram chat id is in `openclaw logs --follow`, or ask the bot `/whoami`):
    ```bash
    openclaw automations create "0 8 * * *" \
-     "Run the job-radar daily digest." \
+     "$job-radar Run the daily digest. Write it in Vietnamese." \
      --name "Job Radar" --tz "Asia/Ho_Chi_Minh" \
      --session isolated --announce --channel telegram --to "<your-chat-id>"
    ```
-   Try it now with `openclaw automations run <job-id> --wait`.
+   Try it now with `openclaw automations run <job-id> --wait`. Replies like `2` or `mute Zalo` work in the same chat.
+
+Tested with OpenClaw 2026.12.13 and Claude Sonnet 5.5 (through the Claude Code CLI login).
 
 ## Script commands
 

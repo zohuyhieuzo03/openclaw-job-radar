@@ -1,6 +1,6 @@
 ---
 name: job-radar
-description: Watch techjobs.vn for new tech jobs in Vietnam that fit the user's search, send a short ranked digest, and remember what they already saw, muted or want more of. Use for the daily job digest automation, and when the user asks about new jobs, a job number from the last digest, or wants to change what the radar looks for.
+description: Watch techjobs.vn for new tech jobs in Vietnam that fit the user's search, send a short ranked digest, and remember what they already saw, muted or want more of. Use whenever the user talks about their own job search - tells you what roles, skills, cities or level they are looking for (save it with this skill, not in memory files), asks whether there are new jobs, replies to a digest with a number or 'mute X' - and for the daily job digest automation.
 user-invocable: true
 metadata: { "openclaw": { "emoji": "📡", "homepage": "https://github.com/zohuyhieuzo03/openclaw-job-radar", "requires": { "bins": ["node"] } } }
 ---
